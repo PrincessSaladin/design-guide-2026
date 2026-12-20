@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>国际视觉传达本科升学与大湾区职业路径评估报告</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --ink: #17202a;
+      --muted: #566573;
+      --line: #e2e8f0;
+      --accent: #0f4c81;
+      --accent-soft: #eef4fa;
+      --verified: #047857;
+      --verified-bg: #ecfdf5;
+      --verified-border: #6ee7b7;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      font-size: 14.5px;
+    }
+    .wrap { max-width: 1200px; margin: 20px auto; padding: 0 14px 48px; }
+    header.hero {
+      background: linear-gradient(135deg, #0f2942 0%, #0f4c81 100%);
+      color: #fff;
+      padding: 24px 26px;
+      border-radius: 14px;
+      box-shadow: 0 10px 24px rgba(15, 41, 66, 0.14);
+      margin-bottom: 18px;
+    }
+    .meta-tag {
+      display: inline-block; font-size: 12px;
+      background: rgba(255,255,255,0.16);
+      padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;
+    }
+    header.hero h1 { margin: 0 0 8px; font-size: 22px; line-height: 1.3; }
+    header.hero p { margin: 3px 0; color: #dbeafe; font-size: 13.5px; }
+    .btn {
+      margin-top: 12px; background: #fff; color: var(--accent);
+      border: none; padding: 7px 14px; border-radius: 8px;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .section {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 12px; padding: 20px 22px; margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    h2 {
+      margin: 0 0 12px; font-size: 18px; color: var(--accent);
+      border-left: 4px solid var(--accent); padding-left: 10px;
+    }
+    h3 { margin: 16px 0 8px; font-size: 15.5px; color: #0f2942; }
+    ul, ol { padding-left: 18px; margin: 6px 0; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #f1f5f9; color: #0f2942; padding: 1px 5px;
+      border-radius: 4px; font-size: 0.9em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    a.v-link {
+      color: #065f46; background: var(--verified-bg);
+      border: 1px solid var(--verified-border);
+      padding: 1px 6px; border-radius: 5px; font-weight: 600;
+      text-decoration: none; display: inline-block; margin: 1px 0; font-size: 0.92em;
+    }
+    a.v-link::after {
+      content: " 已亲测"; font-size: 10px; background: var(--verified);
+      color: #fff; padding: 0 4px; border-radius: 3px; margin-left: 4px; vertical-align: 1px;
+    }
+    a.v-link:hover { background: #d1fae5; }
+    a.ext-link { color: #0b5ed7; text-decoration: none; border-bottom: 1px dashed #93c5fd; }
+    a.ext-link:hover { text-decoration: underline; }
+
+    .ev {
+      display: inline-block; font-size: 11px; font-weight: 700;
+      padding: 0 4px; border-radius: 4px; margin-left: 2px;
+      background: #e2e8f0; color: #334155; vertical-align: 1px;
+    }
+    .ev-a { background: #dbeafe; color: #1e40af; }
+    .ev-b { background: #e0e7ff; color: #3730a3; }
+    .ev-c { background: #d1fae5; color: #065f46; }
+    .ev-d { background: #fef3c7; color: #92400e; }
+    .ev-e { background: #f3e8ff; color: #6b21a8; }
+
+    .legend-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      background: #f8fafc; border: 1px solid var(--line);
+      padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 10px;
+    }
+    .swipe-hint {
+      display: flex; justify-content: space-between; align-items: center;
+      background: #eef4fa; color: #0f4c81; border: 1px solid #bfdbfe;
+      padding: 7px 12px; border-radius: 8px; font-size: 12.8px; font-weight: 600;
+      margin: 8px 0;
+    }
+    .table-wrap {
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+      margin-top: 8px; border: 1px solid var(--line); border-radius: 8px;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 840px; font-size: 12.6px; }
+    th, td {
+      padding: 8px 10px; border-bottom: 1px solid var(--line);
+      text-align: left; vertical-align: top;
+    }
+    th { background: #f1f5f9; color: #0f2942; font-weight: 700; }
+    .num { text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .total { font-weight: 700; color: var(--accent); background: #f8fbff; }
+    tr:last-child td { border-bottom: none; }
+
+    /* 统一对比表：横向划动 + 首列不换行且固定 */
+    table.compare-table { min-width: 2150px; }
+    table.compare-table th:first-child,
+    table.compare-table td:first-child {
+      white-space: nowrap;
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      font-weight: 700;
+      color: #0f2942;
+      border-right: 2px solid #cbd5e1;
+    }
+    table.compare-table th:first-child { background: #e2e8f0; z-index: 3; }
+    table.compare-table td:first-child { background: #f8fafc; }
+    table.compare-table th:not(:first-child),
+    table.compare-table td:not(:first-child) { min-width: 195px; }
+
+    .badge {
+      display: inline-block; min-width: 24px; text-align: center;
+      font-weight: 700; padding: 2px 7px; border-radius: 6px;
+      background: var(--accent); color: #fff;
+    }
+    .badge-low { background: #64748b; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+    .box {
+      border: 1px solid var(--line); border-radius: 10px;
+      padding: 14px 16px; background: #fafcff;
+    }
+    .box h3 { margin-top: 0; }
+    .box p { margin: 6px 0; font-size: 13.5px; }
+    .callout, .warn, .good {
+      padding: 11px 14px; border-radius: 6px; margin: 10px 0; font-size: 13.5px;
+    }
+    .callout { background: var(--accent-soft); border-left: 4px solid var(--accent); }
+    .warn { background: var(--warn-bg); border-left: 4px solid var(--warn); }
+    .good { background: var(--verified-bg); border-left: 4px solid var(--verified); }
+    .step-badge {
+      display: inline-block; background: #0f4c81; color: #fff; font-size: 11px;
+      font-weight: 700; padding: 1px 6px; border-radius: 4px; margin-right: 4px;
+    }
+    footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 20px; }
+    @media print {
+      body { background: #fff; font-size: 10.5px; }
+      .wrap { margin: 0; padding: 0; max-width: 100%; }
+      .btn, .swipe-hint { display: none; }
+      .section { box-shadow: none; break-inside: avoid; }
+      header.hero { color: #000; background: #eef4fa; border: 1px solid #cbd5e1; }
+      header.hero p { color: #334155; }
+      table.compare-table { min-width: 100%; font-size: 9.5px; }
+      table.compare-table th:not(:first-child),
+      table.compare-table td:not(:first-child) { min-width: auto; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>国际视觉传达本科升学与大湾区职业路径评估报告</h1>
+    <p><strong>评估对象</strong>：国内国际校高三生（A-Level非顶尖、雅思备考中、有绘画基础，可接受1年预科或Gap 1年）</p>
+    <p><strong>核心诉求</strong>：毕业后立足粤港澳大湾区（以广深珠等内地城市为主，香港为可选）就业或创业，重商业落地，兼顾硕士深造评估</p>
+    <button class="btn" onclick="window.print()">打印 / 导出 PDF</button>
+  </header>
+
+  <section class="section">
+    <h2>1. 评估框架：A–E 证据分级与链接样式说明</h2>
+    <div class="legend-bar">
+      <span><strong>链接区分：</strong></span>
+      <span><a class="v-link" href="#sources">绿色框链接</a> ＝ 手动打开核验过的有效网址（word.md原始链接）</span>
+      <span><a class="ext-link" href="#sources">蓝色虚线链接</a> ＝ 报告补充核验的官方/行业出处</span>
+    </div>
+    <div class="legend-bar">
+      <span><strong>证据等级：</strong></span>
+      <span><span class="ev ev-a">A</span> 官方数据（章程/学分/学费/签证/QS）</span>
+      <span><span class="ev ev-b">B</span> 多源招聘与薪酬交叉验证</span>
+      <span><span class="ev ev-c">C</span> 一手毕业展网站实测观察</span>
+      <span><span class="ev ev-d">D</span> 资深从业者经验评价</span>
+      <span><span class="ev ev-e">E</span> 合理推理与预测</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>2. 三类培养目标独立量化排序</h2>
+    <p style="font-size:13px; color:var(--muted); margin:0 0 8px;">
+      注：满分10.00，0–10整数赋分；各表指标列按<strong>权重从高到低（由左至右）</strong>排列。香港 IANG 与高才通签证<strong>不计入核心评分权重</strong>，以防混淆“在港逗留权”与“大湾区整体就业竞争力”。
+    </p>
+
+    <h3>2.1 目标 A：成为专业视觉传达设计师</h3>
+    <p style="font-size:12.6px; color:var(--muted); margin:0 0 6px;">
+      权重由高到低：<code>A2 实测作品集水位与下限(40%) + A1 专业课基础[不重商科](20%) + A3 Studio与实习(15%) + A5 业界声誉与硕博衔接(15%) + A4 时间成本与预科(10%)</code>（不含QS与港签证）
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>排名</th><th>院校</th>
+            <th class="num">A2 实测作品集<br>(40%)</th>
+            <th class="num">A1 专业基础<br>(20%)</th>
+            <th class="num">A3 Studio/实习<br>(15%)</th>
+            <th class="num">A5 声誉硕博<br>(15%)</th>
+            <th class="num">A4 成本预科<br>(10%)</th>
+            <th class="num">总分</th><th>算式与核心证据</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge">1</span></td><td><strong>德国施瓦本 HfG</strong></td>
+            <td class="num">9</td><td class="num">9</td><td class="num">9</td><td class="num">9</td><td class="num">4</td>
+            <td class="num total">8.50</td>
+            <td>3.60+1.80+1.35+1.35+0.40｜<a class="v-link" href="https://ausstellung.hfg-gmuend.de/" target="_blank">26届全员展</a> 交付与工作量最强（交互偏弱）<span class="ev ev-c">C</span>；第5学期企实 <span class="ev ev-a">A</span>；预科/德语耗时降A4 <span class="ev ev-e">E</span></td>
+          </tr>
+          <tr>
+            <td><span class="badge">2</span></td><td><strong>香港理工 PolyU</strong></td>
+            <td class="num">8</td><td class="num">8</td><td class="num">9</td><td class="num">8</td><td class="num">9</td>
+            <td class="num total">8.25</td>
+            <td>3.20+1.60+1.35+1.20+0.90｜<a class="v-link" href="https://2025.polyudesignshow.com/" target="_blank">2025毕业展</a> “还不错” <span class="ev ev-c">C</span>；300h实习 <span class="ev ev-a">A</span>；雅思6.0友好 <span class="ev ev-a">A</span></td>
+          </tr>
+          <tr>
+            <td><span class="badge">3</span></td><td><strong>伦艺·LCC</strong></td>
+            <td class="num">8</td><td class="num">9</td><td class="num">8</td><td class="num">10</td><td class="num">5</td>
+            <td class="num total">8.20</td>
+            <td>3.20+1.80+1.20+1.50+0.50｜<a class="v-link" href="https://ualshowcase.arts.ac.uk/@aylint" target="_blank">@aylint样本</a> 质感极优但全展总体“一般” <span class="ev ev-c">C</span>；建议读1年预科稳下限 <span class="ev ev-e">E</span>；RCA最强跳板 <span class="ev ev-b">B</span></td>
+          </tr>
+          <tr>
+            <td><span class="badge">4</span></td><td><strong>南洋理工 NTU-ADM</strong></td>
+            <td class="num">7</td><td class="num">8</td><td class="num">8</td><td class="num">8</td><td class="num">4</td>
+            <td class="num total">7.20</td>
+            <td>2.80+1.60+1.20+1.20+0.40｜<a class="ext-link" href="https://submission.ntu.edu.sg/adm" target="_blank">ADM BFA体系</a> 正统 <span class="ev ev-a">A</span>，缺全员公开线上展 <span class="ev ev-c">C</span>；门槛高/津贴绑3年 <span class="ev ev-a">A</span></td>
+          </tr>
+          <tr>
+            <td><span class="badge">5</span></td><td><strong>港城大 CityU-SCM</strong></td>
+            <td class="num">6</td><td class="num">7</td><td class="num">7</td><td class="num">7</td><td class="num">8</td>
+            <td class="num total">6.70</td>
+            <td>2.40+1.40+1.05+1.05+0.80｜长于数字/AI而非传统排版 <span class="ev ev-a">A</span>；缺公开全员平面毕设展 <span class="ev ev-c">C</span></td>
+          </tr>
+          <tr>
+            <td><span class="badge">6</span></td><td><strong>RMIT</strong></td>
+            <td class="num">6</td><td class="num">7</td><td class="num">7</td><td class="num">7</td><td class="num">6</td>
+            <td class="num total">6.50</td>
+            <td>2.40+1.40+1.05+1.05+0.60｜<a class="v-link" href="https://qiangraphics.com/landing-page" target="_blank">Qian个人站</a> 可观，但<a class="v-link" href="https://www.behance.net/gallery/212814137/Furniture-design-for-micro-living-space" target="_blank">家具展</a>“难评”且多空壳IG <span class="ev ev-c">C</span></td>
+          </tr>
+          <tr>
+            <td><span class="badge">7</span></td><td><strong>金斯顿 Kingston</strong></td>
+            <td class="num">5</td><td class="num">8</td><td class="num">7</td><td class="num">7</td><td class="num">6</td>
+            <td class="num total">6.30</td>
+            <td>2.00+1.60+1.05+1.05+0.60｜<a class="v-link" href="https://ksashow2024.kingston.ac.uk/" target="_blank">2024毕设展</a> 实测“平面最容易水，下限不存在”导致40%项重挫 <span class="ev ev-c">C</span></td>
+          </tr>
+          <tr>
+            <td><span class="badge">8</span></td><td><strong>悉尼科技 UTS</strong></td>
+            <td class="num">5</td><td class="num">7</td><td class="num">6</td><td class="num">6</td><td class="num">6</td>
+            <td class="num total">5.80</td>
+            <td>2.00+1.40+0.90+0.90+0.60｜无官方线上毕业展，仅<a class="v-link" href="https://sprintvc3.neocities.org/" target="_blank">26级大三站</a>水平“一般” <span class="ev ev-c">C</span></td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-low">9</span></td><td><strong>蒙纳士 Monash</strong></td>
+            <td class="num">4</td><td class="num">6</td><td class="num">5</td><td class="num">5</td><td class="num">6</td>
+            <td class="num total">4.90</td>
+            <td>1.60+1.20+0.75+0.75+0.60｜免作品集，看<a class="v-link" href="https://www.monash.edu/mada/student-work/mada-now-2025/design" target="_blank">MADA展</a>对比施瓦本差距大 <span class="ev ev-c">C</span></td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-low">10</span></td><td><strong>新加坡国立 NUS</strong></td>
+            <td class="num">3</td><td class="num">3</td><td class="num">6</td><td class="num">6</td><td class="num">2</td>
+            <td class="num total">3.80</td>
+            <td>1.20+0.60+0.90+0.90+0.20｜<a class="ext-link" href="https://cde.nus.edu.sg/did/" target="_blank">设计系官网</a>证实仅工业设计+辅修，无平面主修 <span class="ev ev-a">A</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>2.2 目标 B：回大湾区就业（AI生成,仅供参考）</h3>
+    <p style="font-size:12.6px; color:var(--muted); margin:0 0 6px;">
+      权重由高到低：<code>B1 大湾区高薪岗技能底盘(30%) + B2 大湾区实习便利与出海审美溢价(25%) + B4 投入回报(20%) + B3 国内大厂认可/QS校准(15%) + B5 职业弹性(10%)</code>
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>排名</th><th>院校</th>
+            <th class="num">B1 技能<br>(30%)</th>
+            <th class="num">B2 实习出海<br>(25%)</th>
+            <th class="num">B4 回报率<br>(20%)</th>
+            <th class="num">B3 国内认可<br>(15%)</th>
+            <th class="num">B5 弹性<br>(10%)</th>
+            <th class="num">总分</th><th>算式与关键依据</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="badge">1</span></td><td><strong>香港理工 PolyU</strong></td><td class="num">8</td><td class="num">9</td><td class="num">9</td><td class="num">9</td><td class="num">9</td><td class="num total">8.70</td><td>2.40+2.25+1.80+1.35+0.90｜广深港零成本实习+QS#50+省百万预算+<a class="v-link" href="https://2025.polyudesignshow.com/" target="_blank">作品集整齐</a> <span class="ev ev-a">A</span><span class="ev ev-b">B</span><span class="ev ev-c">C</span></td></tr>
+          <tr><td><span class="badge">2</span></td><td><strong>港城大 CityU-SCM</strong></td><td class="num">8</td><td class="num">8</td><td class="num">8</td><td class="num">8</td><td class="num">8</td><td class="num total">8.00</td><td>2.40+2.00+1.60+1.20+0.80｜契合深圳/广州AI硬件与数字体验20–40K岗+QS#52 <span class="ev ev-a">A</span><span class="ev ev-b">B</span></td></tr>
+          <tr><td><span class="badge">3</span></td><td><strong>伦艺·LCC</strong></td><td class="num">8</td><td class="num">8</td><td class="num">5</td><td class="num">6</td><td class="num">8</td><td class="num total">7.10</td><td>2.40+2.00+1.00+0.90+0.80｜欧美审美命中出海硬件刚需，但寒暑假回大湾区实习不便+成本高 <span class="ev ev-b">B</span><span class="ev ev-e">E</span></td></tr>
+          <tr><td><span class="badge">4</span></td><td><strong>南洋理工 NTU-ADM</strong></td><td class="num">8</td><td class="num">5</td><td class="num">4</td><td class="num">9</td><td class="num">8</td><td class="num total">6.60</td><td>2.40+1.25+0.80+1.35+0.80｜QS#12强，但拿津贴绑3年留新延迟回大湾区接轨 <span class="ev ev-a">A</span><span class="ev ev-e">E</span></td></tr>
+          <tr><td><span class="badge">5</span></td><td><strong>德国施瓦本 HfG</strong></td><td class="num">8</td><td class="num">6</td><td class="num">6</td><td class="num">4</td><td class="num">7</td><td class="num total">6.40</td><td>2.40+1.50+1.20+0.60+0.70｜头部设计总监认可度高，但普通HR不知+快消潮感弱+耗时5年+ <span class="ev ev-d">D</span><span class="ev ev-e">E</span></td></tr>
+          <tr><td><span class="badge">6</span></td><td><strong>RMIT</strong></td><td class="num">6</td><td class="num">6</td><td class="num">6</td><td class="num">5</td><td class="num">6</td><td class="num total">5.85</td><td>1.80+1.50+1.20+0.75+0.60｜QS#119跌出百强，且内地对澳本存偏见须靠个人强作品逆转 <span class="ev ev-a">A</span><span class="ev ev-d">D</span></td></tr>
+          <tr><td><span class="badge">7</span></td><td><strong>悉尼科技 UTS</strong></td><td class="num">5</td><td class="num">5</td><td class="num">6</td><td class="num">7</td><td class="num">6</td><td class="num total">5.60</td><td>1.50+1.25+1.20+1.05+0.60｜QS#87保百强网申，但视传作品集实测平庸 <span class="ev ev-a">A</span><span class="ev ev-c">C</span></td></tr>
+          <tr><td><span class="badge">8</span></td><td><strong>蒙纳士 Monash</strong></td><td class="num">4</td><td class="num">5</td><td class="num">5</td><td class="num">9</td><td class="num">7</td><td class="num total">5.50</td><td>1.20+1.25+1.00+1.35+0.70｜纯设计面弱，仅适合靠QS#31和双学位走非设计综合岗 <span class="ev ev-a">A</span><span class="ev ev-e">E</span></td></tr>
+          <tr><td><span class="badge">9</span></td><td><strong>金斯顿 Kingston</strong></td><td class="num">6</td><td class="num">6</td><td class="num">6</td><td class="num">3</td><td class="num">5</td><td class="num total">5.45</td><td>1.80+1.50+1.20+0.45+0.50｜QS#686在内地非设计HR处零保护且下限风险极高 <span class="ev ev-a">A</span><span class="ev ev-c">C</span></td></tr>
+          <tr><td><span class="badge badge-low">10</span></td><td><strong>新加坡国立 NUS</strong></td><td class="num">3</td><td class="num">5</td><td class="num">3</td><td class="num">10</td><td class="num">8</td><td class="num total">5.05</td><td>0.90+1.25+0.60+1.50+0.80｜无视传主修，仅适合转产品经理 <span class="ev ev-a">A</span><span class="ev ev-e">E</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>2.3 目标 C：设计 + 商科，未来创业 / 品牌操盘（AI生成,仅供参考）</h3>
+    <p style="font-size:12.6px; color:var(--muted); margin:0 0 6px;">
+      权重由高到低：<code>C1 设计底座(25%) + C2 商科深度与双学位/副主修(20%) + C3 创业孵化实战(20%) + C5 背书与成本效率(20%) + C4 供应链资源(15%)</code>
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>排名</th><th>院校</th>
+            <th class="num">C1 设计<br>(25%)</th><th class="num">C2 商科<br>(20%)</th><th class="num">C3 创业<br>(20%)</th><th class="num">C5 效率<br>(20%)</th><th class="num">C4 供应链<br>(15%)</th>
+            <th class="num">总分</th><th>算式与跨学科核心依据</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="badge">1</span></td><td><strong>香港理工 PolyU</strong></td><td class="num">8</td><td class="num">8</td><td class="num">9</td><td class="num">9</td><td class="num">10</td><td class="num total">8.70</td><td>2.00+1.60+1.80+1.80+1.50｜可竞争修读 <a class="ext-link" href="https://www.polyu.edu.hk/sd" target="_blank">创新与创业(IE)副主修</a> + 大湾区供应链最近 <span class="ev ev-a">A</span></td></tr>
+          <tr><td><span class="badge">2</span></td><td><strong>港城大 CityU-SCM</strong></td><td class="num">6</td><td class="num">6</td><td class="num">8</td><td class="num">8</td><td class="num">9</td><td class="num total">7.25</td><td>1.50+1.20+1.60+1.60+1.35｜<a class="ext-link" href="https://www.scm.cityu.edu.hk/programmes/undergraduate/BAS" target="_blank">SCM项目</a> + HK Tech 300 创业孵化活跃 <span class="ev ev-a">A</span></td></tr>
+          <tr><td><span class="badge">3</span></td><td><strong>南洋理工 NTU-ADM</strong></td><td class="num">8</td><td class="num">7</td><td class="num">7</td><td class="num">6</td><td class="num">7</td><td class="num total">7.05</td><td>2.00+1.40+1.40+1.20+1.05｜可叠商科Minor <span class="ev ev-a">A</span>，但津贴3年工作绑定限制立即创业 <span class="ev ev-e">E</span></td></tr>
+          <tr><td><span class="badge">4</span></td><td><strong>伦艺·LCC</strong></td><td class="num">8</td><td class="num">6</td><td class="num">8</td><td class="num">5</td><td class="num">8</td><td class="num total">7.00</td><td>2.00+1.20+1.60+1.00+1.20｜GBI专业内嵌品牌策略，校友自建工作室比例高 <span class="ev ev-a">A</span><span class="ev ev-b">B</span></td></tr>
+          <tr><td><span class="badge">5</span></td><td><strong>悉尼科技 UTS</strong></td><td class="num">5</td><td class="num">8</td><td class="num">7</td><td class="num">7</td><td class="num">6</td><td class="num total">6.55</td><td>1.25+1.60+1.40+1.40+0.90｜可叠 <a class="ext-link" href="https://www.uts.edu.au/study/courses/bachelor-of-design-in-visual-communication-bachelor-of-creative-intelligence-and-innovation" target="_blank">BCII创意智能4年双学位</a> <span class="ev ev-a">A</span></td></tr>
+          <tr><td><span class="badge">6</span></td><td><strong>蒙纳士 Monash</strong></td><td class="num">4</td><td class="num">10</td><td class="num">6</td><td class="num">7</td><td class="num">6</td><td class="num total">6.50</td><td>1.00+2.00+1.20+1.40+0.90｜唯一4年完整 <a class="ext-link" href="https://www.monash.edu/study/courses/find-a-course/2021/design-f2010" target="_blank">Design+Business 双学位</a> <span class="ev ev-a">A</span></td></tr>
+          <tr><td><span class="badge">7</span></td><td><strong>德国施瓦本 HfG</strong></td><td class="num">9</td><td class="num">4</td><td class="num">7</td><td class="num">5</td><td class="num">6</td><td class="num total">6.35</td><td>2.25+0.80+1.40+1.00+0.90｜本科少商科（商管集中在其硕士 <code>Strategische Gestaltung</code>） <span class="ev ev-a">A</span></td></tr>
+          <tr><td><span class="badge">8</span></td><td><strong>RMIT</strong></td><td class="num">6</td><td class="num">6</td><td class="num">7</td><td class="num">5</td><td class="num">6</td><td class="num total">6.00</td><td>1.50+1.20+1.40+1.00+0.90｜<a class="v-link" href="https://www.rmit.edu.au/study-with-us/levels-of-study/undergraduate-study/bachelor-degrees/bachelor-of-graphic-design-bp115/bp115p26auscy" target="_blank">BP115</a> 可辅修营销，无完整商科学位 <span class="ev ev-a">A</span></td></tr>
+          <tr><td><span class="badge">9</span></td><td><strong>新加坡国立 NUS</strong></td><td class="num">3</td><td class="num">8</td><td class="num">7</td><td class="num">6</td><td class="num">7</td><td class="num total">6.00</td><td>0.75+1.60+1.40+1.20+1.05｜商科创业强但设计专业错配 <span class="ev ev-a">A</span></td></tr>
+          <tr><td><span class="badge badge-low">10</span></td><td><strong>金斯顿 Kingston</strong></td><td class="num">5</td><td class="num">5</td><td class="num">7</td><td class="num">5</td><td class="num">7</td><td class="num total">5.70</td><td>1.25+1.00+1.40+1.00+1.05｜仅课内商业竞赛Pitch，无商科辅修机制 <span class="ev ev-a">A</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>3. 十大院校 11 类字段统一对比表</h2>
+    <p style="font-size:12.6px; color:var(--muted); margin:0 0 6px;">
+      含全部 10 所院校的 <strong>QS 2027 综合排名</strong>、<strong>QS 2026 艺术设计学科排名</strong> 及国内认可度；未公开的细粒度参数标为 <code>【未公开】</code> '#'表示排名, '#='表示并列排名。
+    </p>
+    <div class="swipe-hint">
+      <span>← 表格支持左右划动查看全部 10 所院校 →</span>
+    </div>
+    <div class="table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>比较指标</th>
+            <th>香港理工 PolyU</th>
+            <th>伦艺·LCC</th>
+            <th>港城大 CityU-SCM</th>
+            <th>南洋理工 NTU-ADM</th>
+            <th>德国施瓦本 HfG</th>
+            <th>RMIT</th>
+            <th>金斯顿 Kingston</th>
+            <th>悉尼科技 UTS</th>
+            <th>蒙纳士 Monash</th>
+            <th>新加坡国立 NUS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1. 学校指标</td>
+            <td><strong>QS27 综排：#50</strong><br><strong>QS26 艺术设计：#24</strong><br>大湾区及内地认可度极高 <span class="ev ev-a">A</span><span class="ev ev-b">B</span></td>
+            <td><strong>QS27 综排：#851–900</strong><br><strong>QS26 艺术设计：<a class="v-link" href="https://www.topuniversities.com/university-subject-rankings/art-design" target="_blank">#2</a></strong><br>设计圈顶流；国企/网申受限 <span class="ev ev-a">A</span><span class="ev ev-b">B</span></td>
+            <td><strong>QS27 综排：#52</strong><br><strong>QS26 艺术设计：#201–300</strong>（传媒 #49）<br>大湾区及科技厂认可高 <span class="ev ev-a">A</span><span class="ev ev-b">B</span></td>
+            <td><strong>QS27 综排：#12</strong><br><strong>QS26 艺术设计：#32</strong><br>亚洲顶校光环极强 <span class="ev ev-a">A</span></td>
+            <td><strong>QS27 综排：未上榜</strong><br><strong>QS26 艺术设计：未上榜</strong><br>公立中留服认证，仅圈内极认 <span class="ev ev-a">A</span><span class="ev ev-d">D</span></td>
+            <td><strong>QS27 综排：#119</strong><br><strong>QS26 艺术设计：#=19</strong><br>国内对澳本存隐性偏见 <span class="ev ev-a">A</span><span class="ev ev-d">D</span></td>
+            <td><strong>QS27 综排：#=686</strong><br><strong>QS26 艺术设计：#101–150</strong><br>卫报平面Top5，国内非圈无名 <span class="ev ev-a">A</span><span class="ev ev-b">B</span></td>
+            <td><strong>QS27 综排：#87</strong><br><strong>QS26 艺术设计：#85</strong><br>百强内折中校 <span class="ev ev-a">A</span></td>
+            <td><strong>QS27 综排：#31</strong><br><strong>QS26 艺术设计：#=87</strong><br>高综排，圈内认为设计偏水 <span class="ev ev-a">A</span><span class="ev ev-d">D</span></td>
+            <td><strong>QS27 综排：#10</strong><br><strong>QS26 艺术设计：#=19</strong><br>顶校光环极强 <span class="ev ev-a">A</span></td>
+          </tr>
+          <tr>
+            <td>2. 专业学分</td>
+            <td><code>BA Scheme in Design</code>（4年, 120+6学分, 9细分方向）<span class="ev ev-a">A</span></td>
+            <td>GBI / <a class="v-link" href="https://www.arts.ac.uk/subjects/communication-and-graphic-design/undergraduate/ba-hons-graphic-and-media-design-lcc#course-summary" target="_blank">GMD</a>（3年, 360英国学分）<span class="ev ev-a">A</span></td>
+            <td><a class="ext-link" href="https://www.scm.cityu.edu.hk/programmes/undergraduate/BScCM" target="_blank">BA/BSc Creative Media</a>（4年, 120学分）<span class="ev ev-a">A</span></td>
+            <td><code>BFA Art, Design &amp; Media</code>（4年）<span class="ev ev-a">A</span></td>
+            <td><code>Kommunikationsgestaltung</code>（3.5年, <strong>210 ECTS</strong>）<span class="ev ev-a">A</span></td>
+            <td><a class="v-link" href="https://www.rmit.edu.au/study-with-us/levels-of-study/undergraduate-study/bachelor-degrees/bachelor-of-graphic-design-bp115/bp115p26auscy" target="_blank">B.Graphic Design</a>（3年, BP115）<span class="ev ev-a">A</span></td>
+            <td><code>BA Graphic Design</code>（3年, 360学分）<span class="ev ev-a">A</span></td>
+            <td><code>BDes Visual Comm</code>（3年 144CP；可叠BCII）<span class="ev ev-a">A</span></td>
+            <td><code>B.Design</code>（3年 144CP / 双学位4年 192CP）<span class="ev ev-a">A</span></td>
+            <td><strong>无平面主修</strong>（工设/传媒+视传辅修）<span class="ev ev-a">A</span></td>
+          </tr>
+          <tr>
+            <td>3. 设计基础</td>
+            <td>Typography、排版、信息/广告设计、手艺调研 <span class="ev ev-a">A</span></td>
+            <td>品牌识别、排版、出版、摄影、批判实践 <span class="ev ev-a">A</span></td>
+            <td>数字媒体、叙事与新媒体艺术，传统排版较弱 <span class="ev ev-a">A</span></td>
+            <td>传达设计、摄影实践、物体与交互 <span class="ev ev-a">A</span></td>
+            <td>字体排印、信息可视化、导视、企业识别（排斥纯艺手绘）<span class="ev ev-a">A</span></td>
+            <td>排版、视觉叙事、跨平台系统 <span class="ev ev-a">A</span></td>
+            <td>品牌、出版、包装、广告、手绘调研 <span class="ev ev-a">A</span></td>
+            <td>Typography、符号系统、叙事 <span class="ev ev-a">A</span></td>
+            <td>排版、意象建构、出版 <span class="ev ev-a">A</span></td>
+            <td>工设偏硬件造型，传媒偏媒介理论 <span class="ev ev-a">A</span></td>
+          </tr>
+          <tr>
+            <td>4. 数字技能</td>
+            <td>交互设计；可叠 AIDA(AI与数据)副主修 <span class="ev ev-a">A</span></td>
+            <td>交互、Motion、生成设计；2027 CCI并入强化AI <span class="ev ev-a">A</span></td>
+            <td>Creative Coding、交互、动画、AI艺术 <span class="ev ev-a">A</span></td>
+            <td>交互媒体与动态影像 <span class="ev ev-a">A</span></td>
+            <td>交互(<code>IG</code>)、原型、数据可视化（实测交互相对弱）<span class="ev ev-a">A</span><span class="ev ev-c">C</span></td>
+            <td>数字媒介、UX与AI输出 <span class="ev ev-a">A</span></td>
+            <td>交互、Moving Image、3D <span class="ev ev-a">A</span></td>
+            <td>网页、UX/UI、动效、信息可视化 <span class="ev ev-a">A</span></td>
+            <td>交互、Time-based media <span class="ev ev-a">A</span></td>
+            <td>CAD硬件 / 计算传播UX策略 <span class="ev ev-a">A</span></td>
+          </tr>
+          <tr>
+            <td>5. 商业能力</td>
+            <td>广告策略、可申请创新与创业(IE)副主修 <span class="ev ev-a">A</span></td>
+            <td>GBI深绑品牌策略与客户咨询 <span class="ev ev-a">A</span></td>
+            <td>HK Tech 300 科技创业孵化支持 <span class="ev ev-a">A</span></td>
+            <td>可修读商科 Minor <span class="ev ev-a">A</span></td>
+            <td>商管集中于硕士，本科重系统执行 <span class="ev ev-a">A</span></td>
+            <td>可选营销辅修（关联执行岗受AI冲击）<span class="ev ev-a">A</span></td>
+            <td>强调D&amp;AD/ISTD商业竞赛 <span class="ev ev-a">A</span></td>
+            <td>BCII跨界商业创新 <span class="ev ev-a">A</span></td>
+            <td><strong>4年完整Commerce双学位</strong> <span class="ev ev-a">A</span></td>
+            <td>商科强但专业错配 <span class="ev ev-a">A</span></td>
+          </tr>
+          <tr>
+            <td>6. 教学过程</td>
+            <td>1年通识→2年集群→3–4年 Studio <span class="ev ev-a">A</span>；周课时<code>【未公开】</code></td>
+            <td>31周/年，40+20学分单元制 Studio <span class="ev ev-a">A</span></td>
+            <td>跨学科 Studio <span class="ev ev-a">A</span>；周课时<code>【未公开】</code></td>
+            <td>小班 Studio + 理论 <span class="ev ev-a">A</span>；周课时<code>【未公开】</code></td>
+            <td>1–4学期基础，6学期可交换（含同济），7学期毕设 <span class="ev ev-a">A</span></td>
+            <td>Studio项目制；选课详情<code>【待核实】</code></td>
+            <td>24h Studio，自主实验+点评 <span class="ev ev-a">A</span></td>
+            <td>12核心Studio+跨学科选修 <span class="ev ev-a">A</span></td>
+            <td>通识+Studio混合 <span class="ev ev-a">A</span></td>
+            <td>综合大学研究型授课 <span class="ev ev-a">A</span></td>
+          </tr>
+          <tr>
+            <td>7. 行业实践</td>
+            <td><strong>强制 WIE 约300小时实习</strong> <span class="ev ev-a">A</span></td>
+            <td>校企 Live Brief（GBI对接Landor等）<span class="ev ev-a">A</span></td>
+            <td>企业实习及 CREATE 行业工作坊 <span class="ev ev-a">A</span></td>
+            <td>行业实践 <span class="ev ev-a">A</span>；强制时长<code>【未公开】</code></td>
+            <td><strong>第5学期强制全职企业实习</strong> <span class="ev ev-a">A</span></td>
+            <td>强行业项目 <span class="ev ev-a">A</span>；实习比例<code>【未公开】</code></td>
+            <td>可选加1年 Sandwich 实习年 <span class="ev ev-a">A</span></td>
+            <td>含行业实习选修课 <span class="ev ev-a">A</span></td>
+            <td>含设计实习选修课 <span class="ev ev-a">A</span></td>
+            <td>传媒新媒体强制20周实习 <span class="ev ev-a">A</span></td>
+          </tr>
+          <tr>
+            <td>8. 学生成果</td>
+            <td><a class="v-link" href="https://2025.polyudesignshow.com/" target="_blank">2025展</a> “还不错”、商业齐整 <span class="ev ev-c">C</span></td>
+            <td><a class="v-link" href="https://2026.gmdlcc.com/" target="_blank">26 GMD展</a> 整体“一般”，头部如 <a class="v-link" href="https://ualshowcase.arts.ac.uk/@aylint" target="_blank">@aylint</a> 极优 <span class="ev ev-c">C</span></td>
+            <td>缺全员公开平面毕业展 <span class="ev ev-c">C</span></td>
+            <td>缺全员公开线上作品集大盘 <span class="ev ev-c">C</span></td>
+            <td><a class="v-link" href="https://portfolio.hfg-gmuend.de/" target="_blank">精选库</a>+<a class="v-link" href="https://ausstellung.hfg-gmuend.de/" target="_blank">26全员展</a> 交付与工作量强 <span class="ev ev-c">C</span></td>
+            <td><a class="v-link" href="https://www.rmitindustrialdesign.com/gradex-2024-wip" target="_blank">24展</a>“难评”；25展多空壳IG <span class="ev ev-c">C</span></td>
+            <td><a class="v-link" href="https://ksashow2024.kingston.ac.uk/" target="_blank">24展</a>“最水、下限不存在” <span class="ev ev-c">C</span></td>
+            <td><a class="v-link" href="https://sprintvc3.neocities.org/" target="_blank">26大三Neocities</a>“一般” <span class="ev ev-c">C</span></td>
+            <td><a class="v-link" href="https://www.monash.edu/mada/student-work/mada-now-2025/design" target="_blank">MADA展</a>“一般”、差距大 <span class="ev ev-c">C</span></td>
+            <td>无平面主修毕业生样本 <span class="ev ev-a">A</span></td>
+          </tr>
+          <tr>
+            <td>9. 招生条件</td>
+            <td>A-Level 3B+｜雅思6.0｜作品集+面试｜2027.2.11 <span class="ev ev-a">A</span></td>
+            <td>80 UCAS分｜雅思6.0(5.5)｜可先读1年预科 <span class="ev ev-a">A</span></td>
+            <td>3E+（择优）｜雅思6.5｜建议作品集 <span class="ev ev-a">A</span></td>
+            <td>高A-Level｜2027.3.19｜作品集+视频+写生 <span class="ev ev-a">A</span></td>
+            <td>TestDaF 4×4/DSH-2 + APS + Konstanz审（常须1年预科）<span class="ev ev-a">A</span></td>
+            <td>A-Level约CDD｜雅思6.5(6.0) <span class="ev ev-a">A</span></td>
+            <td>BBB–ABB+作品集/预科｜雅思6.0 <span class="ev ev-a">A</span></td>
+            <td>中等A-Level｜雅思6.5(写6.0) <span class="ev ev-a">A</span></td>
+            <td><strong>免作品集</strong>｜雅思6.5(6.0) <span class="ev ev-a">A</span></td>
+            <td>极高A*/A｜截止2027.2.17 <span class="ev ev-a">A</span></td>
+          </tr>
+          <tr>
+            <td>10. 完整成本</td>
+            <td>4年约 <strong>120–130万 RMB</strong> <span class="ev ev-a">A</span><span class="ev ev-b">B</span></td>
+            <td>3年（+1预科）<a class="v-link" href="https://www.arts.ac.uk/study-at-ual/fees-and-funding/living-costs" target="_blank">官方估算</a> 约<strong>150–200万</strong> <span class="ev ev-a">A</span><span class="ev ev-e">E</span></td>
+            <td>4年约 <strong>120–130万 RMB</strong> <span class="ev ev-a">A</span><span class="ev ev-b">B</span></td>
+            <td>无津贴约110–120万；津贴半价绑3年留新 <span class="ev ev-a">A</span></td>
+            <td>含1.5年德语预科+3.5年约 <strong>55–65万 RMB</strong> <span class="ev ev-a">A</span><span class="ev ev-e">E</span></td>
+            <td>3年约 <strong>125–140万 RMB</strong> <span class="ev ev-a">A</span><span class="ev ev-b">B</span></td>
+            <td>3年（+1预科）约 <strong>115–165万</strong> <span class="ev ev-a">A</span><span class="ev ev-e">E</span></td>
+            <td>3–4年约 <strong>125–170万 RMB</strong> <span class="ev ev-a">A</span><span class="ev ev-e">E</span></td>
+            <td>双学位4年约 <strong>175–185万</strong> <span class="ev ev-a">A</span><span class="ev ev-e">E</span></td>
+            <td>同NTU（津贴绑3年）<span class="ev ev-a">A</span></td>
+          </tr>
+          <tr>
+            <td>11. 后续通道</td>
+            <td>大湾区直通；210+学分申RCA/德硕顺；港签证(辅助): IANG+高才通 <span class="ev ev-a">A</span><span class="ev ev-e">E</span></td>
+            <td>留英18m工签难；<strong>RCA直系跳板</strong>；高才通(辅助) <span class="ev ev-a">A</span><span class="ev ev-e">E</span></td>
+            <td>大湾区数字科技岗；偏向AI/媒体硕；IANG+高才通 <span class="ev ev-a">A</span><span class="ev ev-e">E</span></td>
+            <td>津贴绑3年留新；申RCA扎实；高才通(辅助) <span class="ev ev-a">A</span><span class="ev ev-e">E</span></td>
+            <td>德企UX强；直申本校硕士/RCA（无港高才通）<span class="ev ev-a">A</span><span class="ev ev-e">E</span></td>
+            <td>澳2年工签；非高才通；申RCA需补概念研究 <span class="ev ev-a">A</span><span class="ev ev-e">E</span></td>
+            <td>留英极难；非高才通；头部申RCA可 <span class="ev ev-a">A</span><span class="ev ev-e">E</span></td>
+            <td>澳2年工签；QS#87过百强；非高才通 <span class="ev ev-a">A</span><span class="ev ev-e">E</span></td>
+            <td>QS#31+高才通；转商科岗佳，申RCA最弱 <span class="ev ev-a">A</span><span class="ev ev-e">E</span></td>
+            <td>QS#10+高才通；适合转产品经理 <span class="ev ev-a">A</span><span class="ev ev-e">E</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>4. 专题深析与分情境决策路线</h2>
+    <div class="grid-2">
+      <div class="box">
+        <h3>4.1 德国施瓦本本科预科 vs. 硕士 (Strategische Gestaltung M.A.)</h3>
+        <p><strong>读本科（前置预科线）</strong>：须过北京APS及Konstanz选科审核，A-Level未凑齐4门特定科目须读1年德国公立预科+FSP，且须考出TestDaF 4×4/DSH-2（总耗时5–5.5年），年花费约12万RMB，理性系统/信息设计交付极强 <span class="ev ev-a">A</span>。</p>
+        <p><strong>读硕士（后置升级线）</strong>：学制3学期（1.5年, 90 ECTS），学费仅€1,500/学期（年总开销比RCA省50万+）；聚焦<strong>设计+商业管理+研究+AI战略</strong>，在 <a class="v-link" href="https://ausstellung.hfg-gmuend.de/" target="_blank">26届全员展</a> 可直接检阅该硕士毕设，学生屡获 iF 与 UX Design Award <span class="ev ev-a">A</span><span class="ev ev-c">C</span>。<strong>学分适配</strong>：4年制本科（PolyU/CityU/NTU 210+ ECTS）直达；3年制英/澳本（180 ECTS）亦接受，入学前/校内补修30 ECTS（约延至2年）<span class="ev ev-a">A</span>。</p>
+        <p><strong>硕士缺点</strong>：仍硬性要求<strong>德语 TestDaF 4/DSH-2</strong> + <strong>APS</strong> + 500字项目规划 + <strong>职业或实习经验证明</strong>；且方向偏<strong>管理、服务系统与组织转型</strong>，而非纯平面排版美学进阶（大湾区非设计HR依然不识）<span class="ev ev-a">A</span><span class="ev ev-e">E</span>。</p>
+      </div>
+      <div class="box">
+        <h3>4.2 皇家艺术学院 (RCA) 硕士与新加坡双雄补充要点</h3>
+        <p><strong>RCA 硕士（<code>MA Visual Communication</code>）</strong>：1年制（180学分），2027年9月入学海外学费涨至 <a class="ext-link" href="https://www.rca.ac.uk/studying-at-the-rca/apply/entrance-requirements/english-language-requirements/" target="_blank">£40,200</a>（年开销约55–60万RMB），重社会批判与观念研究而非商业排版速成 <span class="ev ev-a">A</span>；近年扩招下门槛微松但国际雇主名气犹存 <span class="ev ev-d">D</span>。适合作为LCC/PolyU毕业生的高阶放大器，但不应为了“以后混RCA”而选水本科 <span class="ev ev-e">E</span>。</p>
+        <p><strong>新加坡双雄</strong>：<strong>NUS</strong> 无平面主修直接排除；<strong>NTU ADM</strong> 设传达设计与摄影，可叠商科Minor，但须在2027.3.19前交作品集+视频+写生，且拿半价津贴须<strong>强制留新工作3年</strong>（不拿津贴年开销约28万+）<span class="ev ev-a">A</span>。</p>
+      </div>
+    </div>
+
+    <div class="box" style="margin-top:14px;">
+      <h3>4.3 结论</h3>
+      <p><strong>市场真相</strong>：资深业内从业者指出本土传统门店/内需市场对高阶审美不敏感，AI正替代纯静态美工（内地应届起薪难破万，香港传统平面均薪也仅HK$1.9–2.3万/月）；但深圳/广州的出海AI硬件与DTC品牌（如猎聘20–40K岗）与 <a class="v-link" href="https://www.seek.com.au/" target="_blank">SEEK</a> / <a class="v-link" href="https://uk.indeed.com/" target="_blank">Indeed</a> 高度一致，需要<strong>“欧美审美 + 品牌VI + Figma网页组件 + C4D/Blender + AE + AIGC流”</strong> <span class="ev ev-b">B</span><span class="ev ev-d">D</span>。</p>
+      <strong>不同考量下的对应最优选择:</strong>
+      <div class="good">
+        <strong>综合首选路线（目标 B 与目标 C 均排第 1 [8.70分]，目标 A 居第 2 [8.25分]）：香港理工 PolyU（备选 CityU-SCM）</strong><br>
+        雅思6.0友好。若今年2月11日前来不及出合格视传作品集，宁可Gap一年做出含品牌VI+Figma+3D/AI的商业项目再冲4年制PolyU，省百万预算直通大湾区，且210+学分后续无论直接就业/创业、还是申施瓦本/RCA硕士皆无缝衔接。
+      </div>
+      <div class="callout">
+        <strong>纯专业交付标杆路线（目标 A 排第 1 [8.50分]）：德国施瓦本格明德 HfG（本科预科线 或 本硕组合线）</strong><br>
+        若决心走极硬的系统设计手艺路线，且能承受1.5–2年德语+预科时间成本，本科可直冲HfG；更稳妥的做法是“PolyU/LCC本科期间自修德语+攒实习，硕士再去施瓦本（或RCA）”。
+      </div>
+      <div class="callout">
+        <strong>国际审美与RCA首选跳板（目标 A 第 3 [8.20分]）：英国 1年预科 + UAL-LCC（GBI方向）</strong><br>
+        预算充裕但手头仅存绘画习作者，切勿花8–15万找机构买伪作品集直申大一，用1年Foundation转型后进LCC并强化数字UI/3D/AI。
+      </div>
+      <div class="warn" style="margin-bottom:0;">
+        <strong>机构原推澳英备选：RMIT（5.85–6.50）优于 UTS（5.60–5.80），慎选 Kingston 与 Monash</strong><br>
+        RMIT必须极度自律并用独立网站与大湾区实习对冲偏见；Kingston实测下限风险过大；Monash仅限弃手艺转商科双学位者。
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sources">
+    <h2>5. 完整参考资料库（区分“已亲测”与“补充核验”）</h2>
+    <ul>
+      <li><strong>手动核验链接（word.md原始有效源）</strong>：
+        <a class="v-link" href="https://2025.polyudesignshow.com/" target="_blank">PolyU 2025毕业展</a>
+        <a class="v-link" href="https://www.arts.ac.uk/subjects/communication-and-graphic-design/undergraduate/ba-hons-graphic-and-media-design-lcc#course-summary" target="_blank">LCC GMD官网</a>
+        <a class="v-link" href="https://www.arts.ac.uk/study-at-ual/fees-and-funding/living-costs" target="_blank">UAL生活费</a>
+        <a class="v-link" href="https://2026.gmdlcc.com/" target="_blank">LCC 2026 GMD展</a>
+        <a class="v-link" href="https://ualshowcase.arts.ac.uk/c/london-college-of-communication" target="_blank">UAL LCC作品库</a>
+        <a class="v-link" href="https://ualshowcase.arts.ac.uk/@aylint" target="_blank">LCC @aylint</a>
+        <a class="v-link" href="https://ualshowcase.arts.ac.uk/project/751724/cover" target="_blank">LCC项目751724</a>
+        <a class="v-link" href="https://portfolio.hfg-gmuend.de/" target="_blank">施瓦本精选库</a>
+        <a class="v-link" href="https://portfolio.hfg-gmuend.de/projekte/studiengang:kg" target="_blank">施瓦本KG传达精选</a>
+        <a class="v-link" href="https://ausstellung.hfg-gmuend.de/" target="_blank">施瓦本26全员展</a>
+        <a class="v-link" href="https://ksashow2024.kingston.ac.uk/" target="_blank">金斯顿2024展</a>
+        <a class="v-link" href="https://ksashow2021.kingston.ac.uk/" target="_blank">金斯顿2021展</a>
+        <a class="v-link" href="https://www.rmit.edu.au/study-with-us/levels-of-study/undergraduate-study/bachelor-degrees/bachelor-of-graphic-design-bp115/bp115p26auscy" target="_blank">RMIT BP115</a>
+        <a class="v-link" href="https://www.rmit.edu.au/study-with-us/design/graphic-and-communication-design/how-to-become-a-graphic-designer#learn-more" target="_blank">RMIT平面薪资页</a>
+        <a class="v-link" href="https://www.rmit.edu.au/study-with-us/design/design-innovation-and-technology/how-to-become-a-ux-designer#what-does" target="_blank">RMIT UX薪资页</a>
+        <a class="v-link" href="https://www.rmitindustrialdesign.com/gradex-2024-wip" target="_blank">RMIT 24工设</a>
+        <a class="v-link" href="https://www.behance.net/gallery/212814137/Furniture-design-for-micro-living-space" target="_blank">RMIT家具案例</a>
+        <a class="v-link" href="https://qiangraphics.com/landing-page" target="_blank">RMIT Qian站</a>
+        <a class="v-link" href="https://caramackiedesign.cargo.site/" target="_blank">Cara Mackie</a>
+        <a class="v-link" href="https://ajaykarthik.me/" target="_blank">Ajay Karthik</a>
+        <a class="v-link" href="https://vuvyanh.com/" target="_blank">Vu Vy Anh</a>
+        <a class="v-link" href="https://www.monash.edu/mada/student-work/mada-now-2025/design" target="_blank">Monash MADA 25展</a>
+        <a class="v-link" href="https://sprintvc3.neocities.org/" target="_blank">UTS 26学生联合站</a>
+        <a class="v-link" href="https://www.2025.graduateshow.eca.ed.ac.uk/" target="_blank">爱丁堡25总展</a>
+        <a class="v-link" href="https://www.2025.graduateshow.eca.ed.ac.uk/programme/graphic-design-ba-hons" target="_blank">爱丁堡25平面</a>
+        <a class="v-link" href="https://www.topuniversities.com/university-subject-rankings/art-design" target="_blank">QS艺术设计榜</a>
+        <a class="v-link" href="https://www.seek.com.au/" target="_blank">SEEK</a>
+        <a class="v-link" href="https://uk.indeed.com/" target="_blank">Indeed UK</a>
+      </li>
+      <li><strong>官方/行业补充核验链接</strong>：
+        <a class="ext-link" href="https://www.polyu.edu.hk/sd" target="_blank">PolyU设计学院</a> ｜
+        <a class="ext-link" href="https://2026.polyudesignshow.com/" target="_blank">PolyU 2026展</a> ｜
+        <a class="ext-link" href="https://www.scm.cityu.edu.hk/programmes/undergraduate/BScCM" target="_blank">CityU BScCM</a> ｜
+        <a class="ext-link" href="https://www.scm.cityu.edu.hk/programmes/undergraduate/BAS" target="_blank">CityU BAS</a> ｜
+        <a class="ext-link" href="https://www.cityu.edu.hk/scm/go/Leaflet/UG/scm_leaflet_UG_Eng.pdf" target="_blank">CityU SCM手册PDF</a> ｜
+        <a class="ext-link" href="https://submission.ntu.edu.sg/adm" target="_blank">NTU ADM作品提交门户</a> ｜
+        <a class="ext-link" href="https://cde.nus.edu.sg/did/" target="_blank">NUS工业设计系</a> ｜
+        <a class="ext-link" href="https://www.hfg-gmuend.de/" target="_blank">施瓦本格明德官网</a> ｜
+        <a class="ext-link" href="https://www.rca.ac.uk/studying-at-the-rca/apply/entrance-requirements/english-language-requirements/" target="_blank">RCA语言及入学官网</a> ｜
+        <a class="ext-link" href="https://2025.rca.ac.uk/" target="_blank">RCA 2025毕业展</a> ｜
+        <a class="ext-link" href="https://graduateshowcase.arts.ac.uk" target="_blank">UAL总毕业展</a> ｜
+        <a class="ext-link" href="https://sruthinair.com" target="_blank">LCC Sruthi Nair</a> ｜
+        <a class="ext-link" href="https://www.sadielee-design.com/" target="_blank">LCC Sadie Lee</a> ｜
+        <a class="ext-link" href="https://leeruoyi.cargo.site" target="_blank">LCC Lee Ruoyi</a> ｜
+        <a class="ext-link" href="https://ksashow.kingston.ac.uk" target="_blank">Kingston总展域</a> ｜
+        <a class="ext-link" href="https://nataliastojkova.cargo.site" target="_blank">Kingston Natalia</a> ｜
+        <a class="ext-link" href="https://www.rmitdesigngradshows.com" target="_blank">RMIT总展</a> ｜
+        <a class="ext-link" href="https://phantasmascope.rmitcomm.design/" target="_blank">RMIT 25 Phantasmascope</a> ｜
+        <a class="ext-link" href="https://www.uts.edu.au/study/courses/bachelor-of-design-in-visual-communication-bachelor-of-creative-intelligence-and-innovation" target="_blank">UTS VC+BCII双学位</a> ｜
+        <a class="ext-link" href="https://www.monash.edu/study/courses/find-a-course/2021/design-f2010" target="_blank">Monash Design F2010</a> ｜
+        <a class="ext-link" href="https://millie-frasersmith.cargo.site" target="_blank">Monash双学位样本</a> ｜
+        <a class="ext-link" href="https://www.tranganh-nguyen.com" target="_blank">施瓦本在读生站</a> ｜
+        <a class="ext-link" href="https://www.reading.ac.uk/typography" target="_blank">雷丁大学排印系</a> ｜
+        <a class="ext-link" href="https://www.immd.gov.hk/hks/services/visas/TTPS.html" target="_blank">香港高才通官网</a> ｜
+        <a class="ext-link" href="https://www.immd.gov.hk/pdf/aggregate_list.pdf" target="_blank">高才通200校PDF</a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>6. 备注：各校作品集网站怎么看？页面点哪？（实操指南）</h2>
+    <div class="grid-2">
+      <div class="box">
+        <h3>6.1 德国施瓦本格明德：双站分工与 Wayback 快照调取</h3>
+        <ul>
+          <li><span class="step-badge">避坑</span> 打开德语官网前请<strong>先关闭浏览器“自动翻译成中文”</strong>，否则前端筛选脚本与下拉菜单极易卡死。</li>
+          <li><span class="step-badge">精选库</span> 打开 <a class="v-link" href="https://portfolio.hfg-gmuend.de/" target="_blank">portfolio.hfg-gmuend.de</a>：首页只放少数推荐，直接点击中间彩色专业名——橙色 <code>Kommunikationsgestaltung B.A. →</code>（传达设计，91个历年精选）或绿色 <code>Interaktionsgestaltung B.A. →</code>（交互设计）。此站<strong>无年份下拉框</strong>，向下滑动看卡片底行缩写：<code>KG7</code>/<code>IG7</code>/<code>Bachelorarbeiten</code>＝毕业设计，<code>Erscheinungsbild</code>＝品牌VI，<code>Ausstellungsgestaltung</code>＝导视，<code>So</code>＝夏季(7月展)，<code>Wi</code>＝冬季(2月展)。</li>
+          <li><span class="step-badge">26全员展</span> 打开 <a class="v-link" href="https://ausstellung.hfg-gmuend.de/" target="_blank">ausstellung.hfg-gmuend.de</a>：看全员常规课+毕设请点顶部 <strong><code>Projekte</code></strong>（<strong>切勿点 <code>Projektarchiv</code></strong>，它会跳回91精选库！）→ 选专业，再用上方 <code>Alle Semester</code>（选 <code>Abschlussarbeiten</code> 看毕设）和 <code>Alle Kurse</code> 过滤；想按<strong>年份下拉框（<code>Alle Jahre</code>）</strong>切看2024–2026项目，点顶部 <code>Themengebiete</code> → <code>Transfer und Kooperation</code>（校企合作）。</li>
+          <li><span class="step-badge">24/25往届全员快照</span> 官网每年用最新届覆盖主目录。看往届全员可访问 <a class="ext-link" href="https://web.archive.org" target="_blank">Wayback Machine</a> 搜 <code>ausstellung.hfg-gmuend.de</code>（选2–3月或7–9月蓝色圆点），或直接点 <a class="ext-link" href="https://web.archive.org/web/20250328085336/https://ausstellung.hfg-gmuend.de/w-2425/projekte/studiengang:kg" target="_blank">2024/25冬季传达全员快照(w-2425)</a>。路径规律：<code>s-2525</code>(25夏)、<code>w-2526</code>(25/26冬)。若快照内大图加载慢，删掉网址前半段 <code>https://web.archive.org/web/时间戳/</code> 直访原站链接即可加载原图！</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>6.2 RMIT / PolyU / UAL 及批量检索学生独立建站指令</h3>
+        <ul>
+          <li><span class="step-badge">RMIT 导览</span> 打开 <a class="ext-link" href="https://www.rmitdesigngradshows.com" target="_blank">rmitdesigngradshows.com</a> 首页是2026展期日历，点击标题下方 <code>3 disciplines</code> 旁的 <strong><code>2025 [↗]</code></strong> 即可进入 <a class="ext-link" href="https://phantasmascope.rmitcomm.design/" target="_blank">Phantasmascope</a>。点击 <code>Enter</code> 后，<strong>按住黑线左下角的 <code>↑ Drag Up ↑</code> 往上拖</strong>即可拉满全届名单；右侧标有 <code>Bachelor</code>（本科）与 <code>Master</code>，第二列优先点看 <code>Identity</code>（品牌）与 <code>Narrative</code>/<code>Connection</code>。因不少学生只挂私人IG，建议直接看资料库中列出的个人网站。</li>
+          <li><span class="step-badge">站内直看大盘</span> <a class="v-link" href="https://2025.polyudesignshow.com/" target="_blank">PolyU</a>（筛选 Information / Advertising / Interaction Design）、<a class="ext-link" href="https://graduateshowcase.arts.ac.uk" target="_blank">UAL</a>（筛选 LCC）与 <a class="v-link" href="https://www.2025.graduateshow.eca.ed.ac.uk/programme/graphic-design-ba-hons" target="_blank">爱丁堡ECA</a> 均强制学生在站内直传多张高清图集，不用跳转私人社交号即可横评真实平均水位。</li>
+          <li><span class="step-badge">Google批量指令</span> 复制以下语法到 Google 搜索框，可直接挖出学生用 Cargo 搭建的完整个人站：<br>
+            <code>site:cargo.site "London College of Communication" "graphic design" 2025</code><br>
+            <code>site:cargo.site "Kingston School of Art" "graphic design"</code><br>
+            <code>site:cargo.site "RMIT" "Communication Design" 2025</code><br>
+            Neocities 手搓网页库则在 Neocities 官网按 <code>graphic</code> 标签浏览。
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    本报告依据2026年12月公开院校招生文件、QS 2026/2027官方排名、实测毕业展记录、英澳及大湾区招聘JD编制。
+  </footer>
+
+</div>
+</body>
+</html>
